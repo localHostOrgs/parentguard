@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  flutter:
+    name: Flutter analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Check for Flutter workspace
+        id: check
+        run: |
+          if [ -f melos.yaml ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Install Melos and bootstrap
+        if: steps.check.outputs.found == 'true'
+        run: |
+          dart pub global activate melos
+          melos bootstrap
+      - name: Analyze
+        if: steps.check.outputs.found == 'true'
+        run: melos exec -- "flutter analyze"
+      - name: Test
+        if: steps.check.outputs.found == 'true'
+        run: melos exec --dir-exists=test -- "flutter test"
+
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for Supabase project
+        id: check
+        run: |
+          if [ -f supabase/config.toml ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: supabase/setup-cli@v1
+        if: steps.check.outputs.found == 'true'
+        with:
+          version: latest
+      - name: Start Supabase and run pgTAP tests
+        if: steps.check.outputs.found == 'true'
+        run: |
+          supabase start
+          supabase test db
