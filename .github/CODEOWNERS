@@ -1,0 +1,9 @@
+/apps/                         @localHostOrgs/frontend-flutter-and-dart
+/packages/shared_ui/           @localHostOrgs/frontend-flutter-and-dart
+/packages/api_client/          @localHostOrgs/frontend-flutter-and-dart @localHostOrgs/backend-javascript-and-supabase
+/packages/device_platform/     @localHostOrgs/android-systems-kotlin @localHostOrgs/location-and-data-kotlin-and-google-maps
+/supabase/migrations/          @localHostOrgs/backend-javascript-and-supabase @localHostOrgs/security-and-privacy-rls-and-pgtap
+/supabase/functions/           @localHostOrgs/backend-javascript-and-supabase
+/supabase/tests/               @localHostOrgs/security-and-privacy-rls-and-pgtap @localHostOrgs/backend-javascript-and-supabase
+/docs/privacy/                 @localHostOrgs/security-and-privacy-rls-and-pgtap
+/.github/                      @localHostOrgs/qa-and-coordination-github-actions-and-testing
