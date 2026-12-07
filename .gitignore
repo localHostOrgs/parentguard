@@ -1,0 +1,52 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Flutter and Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.melos_tool/
+build/
+**/doc/api/
+coverage/
+
+# Android
+.gradle/
+local.properties
+**/android/captures/
+**/android/**/gradle-wrapper.jar
+*.apk
+*.aab
+
+# Node tooling and Edge Function tests
+node_modules/
+npm-debug.log*
+.eslintcache
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
