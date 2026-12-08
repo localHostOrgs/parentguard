@@ -54,6 +54,16 @@ class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   }
 
   @override
+  Future<List<String>> getDeviceInfo() async {
+    return ['Test Manufacturer', 'Test Model', 'Android 14'];
+  }
+
+  @override
+  Future<bool> hasPermission(String permission) async {
+    return true;
+  }
+
+  @override
   // ignore: non_constant_identifier_names
   BinaryMessenger? get pigeonVar_binaryMessenger => null;
 
