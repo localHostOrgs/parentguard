@@ -1,4 +1,3 @@
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:device_platform/device_platform_pigeon.dart';
@@ -16,9 +15,8 @@ void main() {
 
   test('getDeviceInfo', () async {
     final api = FakeDevicePlatformPluginApi(platformVersion: '42');
-    final result = await api.getDeviceInfo();
 
-    expect(result, [
+    expect(await api.getDeviceInfo(), [
       'Test Manufacturer',
       'Test Model',
       'Android 14',
@@ -28,7 +26,10 @@ void main() {
   test('hasPermission', () async {
     final api = FakeDevicePlatformPluginApi(platformVersion: '42');
 
-    expect(await api.hasPermission('android.permission.CAMERA'), true);
+    expect(
+      await api.hasPermission('android.permission.CAMERA'),
+      true,
+    );
   });
 }
 
