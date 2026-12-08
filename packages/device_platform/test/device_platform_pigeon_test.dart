@@ -1,7 +1,6 @@
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:device_platform/device_platform_platform_interface.dart';
 import 'package:device_platform/device_platform_pigeon.dart';
 import 'package:device_platform/src/messages.g.dart';
 
@@ -56,8 +55,10 @@ class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   }
 
   @override
+  // ignore: non_constant_identifier_names
   BinaryMessenger? get pigeonVar_binaryMessenger => null;
 
   @override
+  // ignore: non_constant_identifier_names
   String get pigeonVar_messageChannelSuffix => '';
 }
