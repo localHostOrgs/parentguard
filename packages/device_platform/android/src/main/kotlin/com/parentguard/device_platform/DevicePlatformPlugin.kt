@@ -1,4 +1,3 @@
-
 package com.parentguard.device_platform
 
 import android.content.Context
