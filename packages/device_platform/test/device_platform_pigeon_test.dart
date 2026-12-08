@@ -1,3 +1,4 @@
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:device_platform/device_platform_pigeon.dart';
@@ -41,16 +42,6 @@ class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   @override
   Future<String> getPlatformVersion() async {
     return platformVersion;
-  }
-
-  @override
-  Future<List<String>> getDeviceInfo() async {
-    return ['Test Manufacturer', 'Test Model', 'Android 14'];
-  }
-
-  @override
-  Future<bool> hasPermission(String permission) async {
-    return true;
   }
 
   @override
