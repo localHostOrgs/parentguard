@@ -1,4 +1,3 @@
-// ignore_for_file: non_constant_identifier_names
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,25 +40,18 @@ class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   final String platformVersion;
 
   @override
-  Future<String> getPlatformVersion() async {
-    return platformVersion;
-  }
+  Future<String> getPlatformVersion() async => platformVersion;
 
   @override
-  Future<List<String>> getDeviceInfo() async {
-    return ['Test Manufacturer', 'Test Model', 'Android 14'];
-  }
+  Future<List<String>> getDeviceInfo() async =>
+      ['Test Manufacturer', 'Test Model', 'Android 14'];
 
   @override
-  Future<bool> hasPermission(String permission) async {
-    return true;
-  }
+  Future<bool> hasPermission(String permission) async => true;
 
   @override
-  // ignore: non_constant_identifier_names
   BinaryMessenger? get pigeonVar_binaryMessenger => null;
 
   @override
-  // ignore: non_constant_identifier_names
   String get pigeonVar_messageChannelSuffix => '';
 }
