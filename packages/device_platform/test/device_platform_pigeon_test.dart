@@ -1,3 +1,4 @@
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:device_platform/device_platform_pigeon.dart';
@@ -12,9 +13,25 @@ void main() {
 
     expect(await plugin.getPlatformVersion(), '42');
   });
+
+  test('getDeviceInfo', () async {
+    final api = FakeDevicePlatformPluginApi(platformVersion: '42');
+    final result = await api.getDeviceInfo();
+
+    expect(result, [
+      'Test Manufacturer',
+      'Test Model',
+      'Android 14',
+    ]);
+  });
+
+  test('hasPermission', () async {
+    final api = FakeDevicePlatformPluginApi(platformVersion: '42');
+
+    expect(await api.hasPermission('android.permission.CAMERA'), true);
+  });
 }
 
-/// Fake implementation of the Pigeon API that provides a pre-set response.
 class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   FakeDevicePlatformPluginApi({required this.platformVersion});
 
@@ -23,6 +40,16 @@ class FakeDevicePlatformPluginApi implements DevicePlatformPluginApi {
   @override
   Future<String> getPlatformVersion() async {
     return platformVersion;
+  }
+
+  @override
+  Future<List<String>> getDeviceInfo() async {
+    return ['Test Manufacturer', 'Test Model', 'Android 14'];
+  }
+
+  @override
+  Future<bool> hasPermission(String permission) async {
+    return true;
   }
 
   @override
