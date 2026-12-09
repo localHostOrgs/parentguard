@@ -2,7 +2,7 @@
 
 create table public.families(
     id  uuid primary key default gen_random_uuid(),
-    f_name    text not null,
+    name    text not null,
     created_by  uuid not null references auth.users (id),
     created_at  timestamp not null default now()
 );
